@@ -8,11 +8,14 @@ This is your page!
   import ArticleBody from '$lib/components/ArticleBody.svelte';
   import Image from '$lib/components/Image.svelte';
   import RelatedLinks from '$lib/components/RelatedLinks.svelte';
+  import DropoffLocationTable from '$lib/components/DropoffLocationTable.svelte';
 
   // Article metadata
   let headline = 'Become a force for good. Join our next class.';
   let byline = 'NYCity News Service';
   let pubDate = '2026-01-31';
+  let { data } = $props();
+  $inspect(data.DropoffLocation);
 
   // Related stories
   const relatedStories = [
@@ -90,5 +93,7 @@ This is your page!
     title="Related Stories"
     links={relatedStories}
   />
+
+  <DropoffLocationTable dropoffLocationList={data.DropoffLocation} />
 
 </div>
